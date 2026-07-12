@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ash text-ink font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  ::selection {
+    @apply bg-ember/20 text-ink;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #BF4E30;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Signature: a hand-drawn charred underline used beneath section headers,
+     standing in for a generic straight rule or gradient bar. */
+  .burn-line {
+    position: relative;
+    display: inline-block;
+  }
+
+  .burn-line::after {
+    content: "";
+    position: absolute;
+    left: -2%;
+    right: -4%;
+    bottom: -0.28em;
+    height: 0.5em;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M2 14 C 40 4, 70 20, 110 10 S 180 2, 220 13 S 300 22, 340 9 S 390 4, 398 12' stroke='%23BF4E30' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .burn-line-brass::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 24' preserveAspectRatio='none'%3E%3Cpath d='M2 14 C 40 4, 70 20, 110 10 S 180 2, 220 13 S 300 22, 340 9 S 390 4, 398 12' stroke='%23A8823A' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* Ticket / order-chit card used for menu items */
+  .ticket {
+    position: relative;
+    background: #FBF8F1;
+    clip-path: polygon(
+      0% 8px, 4% 0%, 8% 8px, 12% 0%, 16% 8px, 20% 0%, 24% 8px, 28% 0%,
+      32% 8px, 36% 0%, 40% 8px, 44% 0%, 48% 8px, 52% 0%, 56% 8px, 60% 0%,
+      64% 8px, 68% 0%, 72% 8px, 76% 0%, 80% 8px, 84% 0%, 88% 8px, 92% 0%,
+      96% 8px, 100% 0%,
+      100% 100%, 0% 100%
+    );
+    padding-top: 1.75rem;
+  }
+
+  .ticket-tear {
+    border-bottom: 1px dashed #C8BFA8;
+  }
+}
